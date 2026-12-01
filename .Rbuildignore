@@ -28,6 +28,10 @@
 ^vignettes/FEATURE_NOTES\.md$
 ^vignettes/README\.md$
 ^vignettes/cache$
+^vignettes/.*\.knit\.md$
+
+## README logo: shown on GitHub, kept out of the CRAN tarball
+^man/figures/logo\.png$
 
 ## Compiler scratch files that R CMD build's cleanup does not know
 ^src/.*\.o\.tmp$

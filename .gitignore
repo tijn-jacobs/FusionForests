@@ -8,6 +8,9 @@ simulations/
 simulations
 notes
 CLAUDE.md
+dev/
+sticker/
+*.knit.md
 
 # R package build artifacts
 *.o
