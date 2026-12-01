@@ -15,25 +15,29 @@ export(SurvivalShrinkageBCF)
 export(fusion_estimand)
 export(fusion_projection)
 importFrom(Rcpp,evalCpp)
-importFrom(ShrinkageTrees,CausalHorseForest)
-importFrom(ShrinkageTrees,CausalShrinkageForest)
-importFrom(ShrinkageTrees,HorseTrees)
-importFrom(ShrinkageTrees,ShrinkageTrees)
-importFrom(ShrinkageTrees,SurvivalBART)
-importFrom(ShrinkageTrees,SurvivalBCF)
-importFrom(ShrinkageTrees,SurvivalDART)
-importFrom(ShrinkageTrees,SurvivalShrinkageBCF)
-importFrom(stats,dnorm)
-importFrom(stats,lm.wfit)
-importFrom(stats,median)
-importFrom(stats,model.matrix)
-importFrom(stats,optim)
-importFrom(stats,pnorm)
-importFrom(stats,qchisq)
-importFrom(stats,qnorm)
-importFrom(stats,quantile)
-importFrom(stats,rgamma)
-importFrom(stats,runif)
-importFrom(stats,sd)
+importFrom(ShrinkageTrees,
+  CausalHorseForest,
+  CausalShrinkageForest,
+  HorseTrees,
+  ShrinkageTrees,
+  SurvivalBART,
+  SurvivalBCF,
+  SurvivalDART,
+  SurvivalShrinkageBCF
+)
+importFrom(stats,
+  dnorm,
+  lm.wfit,
+  median,
+  model.matrix,
+  optim,
+  pnorm,
+  qchisq,
+  qnorm,
+  quantile,
+  rgamma,
+  runif,
+  sd
+)
 importFrom(utils,head)
 useDynLib(FusionForests, .registration = TRUE)
