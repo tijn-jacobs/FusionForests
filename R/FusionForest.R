@@ -321,9 +321,23 @@ FusionForest <- function(
   ## Data preparation
   ## ------------------------------------------------------------------
 
+  # A single covariate may come as a plain vector.  Turn it into a
+  # one-column matrix before the dimensions are read.
+  to_matrix <- function(X)
+    if (!is.null(X) && is.null(dim(X))) as.matrix(X) else X
+  X_train_control <- to_matrix(X_train_control)
+  X_train_treat   <- to_matrix(X_train_treat)
+  X_test_control  <- to_matrix(X_test_control)
+  X_test_treat    <- to_matrix(X_test_treat)
+  X_test_deconf   <- to_matrix(X_test_deconf)
+
   n_train   <- nrow(X_train_control)
   p_control <- ncol(X_train_control)
   p_treat   <- ncol(X_train_treat)
+
+  # A forest without covariates cannot split, and the backend crashes on it.
+  if (p_control < 1L || p_treat < 1L)
+    stop("X_train_control and X_train_treat need at least one column.")
 
   if (nrow(X_train_control)          != length(y)) stop("X_train_control rows must match length(y).")
   if (nrow(X_train_treat)            != length(y)) stop("X_train_treat rows must match length(y).")

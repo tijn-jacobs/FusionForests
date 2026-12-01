@@ -1,3 +1,8 @@
+# FusionForests 1.1.3
+
+- A covariate matrix without columns no longer crashes R; it gives an error.
+- A single covariate can be passed as a plain vector.
+
 # FusionForests 1.1.2
 
 - New data set `hiv_rwd` (synthetic observational HIV data) and

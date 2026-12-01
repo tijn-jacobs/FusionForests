@@ -331,6 +331,37 @@ test_that("FusionForest validates its inputs", {
                "must match length\\(y\\)")
   expect_error(fit_with(treatment_coding = "adaptive"),
                "requires propensity_train")
+  expect_error(fit_with(X_train_treat = X[, 0, drop = FALSE]),
+               "at least one column")
+})
+
+test_that("FusionForest runs with a single low-cardinality covariate", {
+  # Few cutpoints per leaf; in ShrinkageTrees 2.1.0 this crashed R.
+  x1 <- rep(1:4, length.out = n)
+  fit_one <- function(X_one) {
+    set.seed(1)
+    FusionForest(
+      y                         = y_srv,
+      status                    = stat,
+      X_train_control           = X_one,
+      X_train_treat             = X_one,
+      treatment_indicator_train = trt,
+      source_indicator_train    = src,
+      outcome_type              = "right-censored",
+      store_posterior_sample    = TRUE,
+      N_post = N_post, N_burn = N_burn, verbose = FALSE
+    )
+  }
+  fit <- fit_one(matrix(x1, n, 1))
+
+  # Rows with equal covariate values share every draw of tau.
+  tau <- fit$train_predictions_sample_treat
+  for (rows in split(seq_len(n), x1))
+    expect_identical(tau[, rows, drop = FALSE],
+                     tau[, rep(rows[1], length(rows)), drop = FALSE])
+
+  # A plain vector is taken as a one-column matrix.
+  expect_identical(fit_one(x1), fit)
 })
 
 test_that("FusionForest runs under every error distribution", {

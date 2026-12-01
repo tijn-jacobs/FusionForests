@@ -74,6 +74,11 @@ bool BirthDeathStep(StanTree& tree, CutpointMatrix& cutpoints,
     // ----------------------------------------------------------------
     // Death proposal
     // ----------------------------------------------------------------
+    // A stump only gets here when it cannot split (no cutpoints on any
+    // variable, prob_birth = 0).  It has no nog node to prune, so the move
+    // is a null move.  Without this check nog_nodes[0] reads an empty vector.
+    if (tree.TreeSize() == 1) return false;
+
     StanTree* nog_node           = nullptr;
     double    log_proposal_ratio = 0.0;
 
