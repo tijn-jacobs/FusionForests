@@ -35,7 +35,7 @@ Dirichlet-process mixture. Each term is modelled by its own forest:
 
 The methodology is described in:
 
-> _Bayesian fusion forests for heterogeneous treatment effects on survival from randomised and real-world data_
+> _Bayesian fusion forests for heterogeneous treatment effects on right- and interval-censored survival from randomized and real-world data_
 > T. Jacobs, S.L. van der Pas, W.N. van Wieringen
 > https://arxiv.org/abs/2607.29295
 
