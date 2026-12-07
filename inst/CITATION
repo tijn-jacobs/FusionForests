@@ -1,0 +1,24 @@
+bibentry(
+  bibtype = "Misc",
+  title = paste(
+    "Bayesian fusion forests for heterogeneous treatment effects on",
+    "right- and interval-censored survival from randomized and",
+    "real-world data"
+  ),
+  author = c(
+    person("Tijn", "Jacobs"),
+    person(c("Stéphanie", "L."), "van der Pas"),
+    person(c("Wessel", "N."), "van Wieringen")
+  ),
+  year = "2026",
+  eprint = "2607.29295",
+  archivePrefix = "arXiv",
+  doi = "10.48550/arXiv.2607.29295",
+  url = "https://arxiv.org/abs/2607.29295",
+  textVersion = paste(
+    "Jacobs, T., van der Pas, S. L. and van Wieringen, W. N. (2026).",
+    "Bayesian fusion forests for heterogeneous treatment effects on",
+    "right- and interval-censored survival from randomized and",
+    "real-world data. arXiv:2607.29295."
+  )
+)
